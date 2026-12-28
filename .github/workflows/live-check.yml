@@ -1,0 +1,16 @@
+name: Live BCV Check
+
+on:
+  schedule:
+    - cron: "0 22 * * 1-5" # 18:00 hora Venezuela (UTC-4), lunes a viernes
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync --python 3.12
+      - run: uv run pytest -v -m live
